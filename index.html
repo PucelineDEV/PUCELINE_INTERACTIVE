@@ -3,447 +3,442 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Puceline-Interactive | FPV Drone Update</title>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
+    <title>Puceline-Interactive | Official Site</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
     <style>
         :root {
-            --primary: #ff007f;
-            --secondary: #00ffff;
-            --bg-dark: #0a0612;
-            --bg-panel: #120a1c;
-            --text-main: #ffffff;
-            --text-muted: #a090b0;
+            --bg: #05070f;
+            --bg-card: #0c1020;
+            --bg-card-hover: #141a30;
+            --accent-cyan: #00e5ff;
+            --accent-lime: #c6ff00;
+            --accent-magenta: #ff2d8a;
+            --text: #e8eaf0;
+            --text-dim: #8890a6;
+            --border: rgba(255,255,255,0.07);
+            --border-accent: rgba(0, 229, 255, 0.25);
         }
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Montserrat', sans-serif;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html { scroll-behavior: smooth; }
 
         body {
-            background-color: var(--bg-dark);
-            color: var(--text-main);
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'Inter', sans-serif;
             overflow-x: hidden;
             line-height: 1.6;
         }
 
-        /* Fon effekti */
-        .bg-glow {
+        /* ---------- Animated background ---------- */
+        .bg-grid {
             position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: radial-gradient(circle at 15% 20%, rgba(255, 0, 127, 0.12), transparent 40%),
-                        radial-gradient(circle at 85% 80%, rgba(0, 255, 255, 0.08), transparent 40%);
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(0,229,255,0.04) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0,229,255,0.04) 1px, transparent 1px);
+            background-size: 60px 60px;
+            z-index: -2;
+            pointer-events: none;
+            mask-image: radial-gradient(ellipse at 50% 0%, black 20%, transparent 75%);
+            -webkit-mask-image: radial-gradient(ellipse at 50% 0%, black 20%, transparent 75%);
+        }
+
+        .bg-orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(120px);
+            opacity: 0.35;
             z-index: -1;
             pointer-events: none;
         }
+        .orb-1 { width: 500px; height: 500px; background: #00e5ff; top: -150px; left: -100px; animation: drift 18s ease-in-out infinite alternate; }
+        .orb-2 { width: 400px; height: 400px; background: #ff2d8a; bottom: -100px; right: -100px; animation: drift 22s ease-in-out infinite alternate-reverse; }
+        .orb-3 { width: 300px; height: 300px; background: #c6ff00; top: 40%; left: 60%; opacity: 0.15; animation: drift 26s ease-in-out infinite alternate; }
 
-        /* Header / Navbar */
+        @keyframes drift {
+            from { transform: translate(0,0) scale(1); }
+            to { transform: translate(80px, 60px) scale(1.15); }
+        }
+
+        /* ---------- Header ---------- */
         header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 20px 5%;
-            background: rgba(10, 6, 18, 0.85);
-            backdrop-filter: blur(12px);
             position: sticky;
             top: 0;
             z-index: 100;
-            border-bottom: 1px solid rgba(255, 0, 127, 0.15);
-        }
-
-        .logo {
-            font-size: 24px;
-            font-weight: 900;
-            color: var(--primary);
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            text-shadow: 0 0 10px rgba(255, 0, 127, 0.5);
-        }
-
-        .logo span {
-            color: var(--text-main);
-            font-weight: 400;
-        }
-
-        nav {
             display: flex;
+            justify-content: space-between;
             align-items: center;
-            gap: 20px;
+            padding: 18px 5%;
+            background: rgba(5, 7, 15, 0.75);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--border);
         }
 
-        nav a {
-            color: var(--text-muted);
-            text-decoration: none;
-            font-weight: 700;
-            font-size: 14px;
-            text-transform: uppercase;
-            transition: color 0.3s;
-        }
-
-        nav a:hover {
-            color: var(--primary);
-        }
-
-        /* Til almashtirish tugmasi */
-        .lang-switch {
-            display: flex;
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 8px;
-            overflow: hidden;
-        }
-
-        .lang-btn {
-            background: none;
-            border: none;
-            color: var(--text-muted);
-            padding: 8px 16px;
-            font-weight: 900;
-            font-size: 14px;
-            cursor: pointer;
-            transition: all 0.3s;
-        }
-
-        .lang-btn.active {
-            background: var(--primary);
-            color: #fff;
-        }
-
-        .lang-btn:hover:not(.active) {
-            background: rgba(255, 255, 255, 0.1);
-            color: #fff;
-        }
-
-        /* Hero Section */
-        .hero {
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
-            min-height: 85vh;
-            padding: 40px 5%;
-            position: relative;
-        }
-
-        .badge {
-            background: rgba(255, 0, 127, 0.15);
-            border: 1px solid var(--primary);
-            color: var(--primary);
-            padding: 8px 24px;
-            border-radius: 50px;
-            font-weight: 900;
-            font-size: 14px;
-            margin-bottom: 20px;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            box-shadow: 0 0 20px rgba(255, 0, 127, 0.3);
-            animation: pulse 2s infinite;
-        }
-
-        @keyframes pulse {
-            0% { box-shadow: 0 0 0 0 rgba(255, 0, 127, 0.4); }
-            70% { box-shadow: 0 0 0 15px rgba(255, 0, 127, 0); }
-            100% { box-shadow: 0 0 0 0 rgba(255, 0, 127, 0); }
-        }
-
-        h1 {
-            font-size: 80px;
-            font-weight: 900;
-            line-height: 1.1;
-            margin-bottom: 20px;
-            text-transform: uppercase;
-            text-shadow: 0 4px 20px rgba(0,0,0,0.5);
-        }
-
-        h1 .highlight {
-            background: linear-gradient(90deg, #ff007f, #ff00cc, #00ffff);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .subtitle {
-            font-size: 20px;
-            color: var(--text-muted);
-            max-width: 800px;
-            margin-bottom: 30px;
-        }
-
-        .date-info {
-            font-size: 16px;
-            color: #888;
-            margin-bottom: 40px;
-            font-weight: 700;
-            background: rgba(0, 255, 255, 0.1);
-            padding: 8px 20px;
-            border-radius: 8px;
-            border: 1px solid rgba(0, 255, 255, 0.3);
-        }
-
-        .date-info span {
-            color: var(--secondary);
-        }
-
-        .btn {
-            background: linear-gradient(45deg, #ff007f, #ff00cc);
-            color: #fff;
-            padding: 18px 50px;
-            border: none;
-            border-radius: 12px;
-            font-size: 18px;
-            font-weight: 900;
-            text-transform: uppercase;
-            cursor: pointer;
-            transition: transform 0.3s, box-shadow 0.3s;
-            text-decoration: none;
-            display: inline-block;
-            box-shadow: 0 10px 30px rgba(255, 0, 127, 0.4);
-        }
-
-        .btn:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 15px 40px rgba(255, 0, 127, 0.7);
-        }
-
-        /* Features Section */
-        .features {
-            padding: 80px 5%;
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-
-        .section-title {
-            text-align: center;
-            font-size: 42px;
-            font-weight: 900;
-            margin-bottom: 50px;
-            text-transform: uppercase;
-        }
-
-        .section-title span {
-            color: var(--primary);
-        }
-
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 25px;
-        }
-
-        .card {
-            background: var(--bg-panel);
-            border: 1px solid rgba(255, 255, 255, 0.05);
-            border-radius: 20px;
-            padding: 35px;
-            transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 4px;
-            background: linear-gradient(90deg, var(--primary), transparent);
-            opacity: 0;
-            transition: opacity 0.3s;
-        }
-
-        .card:hover {
-            transform: translateY(-10px);
-            border-color: rgba(255, 0, 127, 0.3);
-            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
-        }
-
-        .card:hover::before {
-            opacity: 1;
-        }
-
-        .card-icon {
-            font-size: 48px;
-            margin-bottom: 20px;
-        }
-
-        .card h3 {
-            font-size: 22px;
-            font-weight: 900;
-            margin-bottom: 12px;
-            color: #fff;
-        }
-
-        .card p {
-            color: var(--text-muted);
-            font-size: 15px;
-        }
-
-        /* Yangi FPV Drone kartochkasi uchun maxsus stil */
-        .card.special {
-            border: 1px solid var(--primary);
-            background: linear-gradient(145deg, rgba(255, 0, 127, 0.05), var(--bg-panel));
-        }
-
-        .card.special .card-icon {
-            animation: float 3s ease-in-out infinite;
-        }
-
-        @keyframes float {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-10px); }
-        }
-
-        /* Coming Soon */
-        .coming-soon {
-            padding: 80px 5%;
-            max-width: 1000px;
-            margin: 0 auto;
-            text-align: center;
-        }
-
-        .coming-soon h2 {
-            font-size: 42px;
-            font-weight: 900;
-            margin-bottom: 40px;
-            text-transform: uppercase;
-        }
-
-        .coming-soon h2 span {
-            color: var(--secondary);
-        }
-
-        .soon-list {
-            display: flex;
-            flex-direction: column;
-            gap: 15px;
-            max-width: 700px;
-            margin: 0 auto;
-        }
-
-        .soon-item {
-            background: rgba(0, 255, 255, 0.05);
-            border: 1px solid rgba(0, 255, 255, 0.2);
-            border-radius: 12px;
-            padding: 20px 30px;
-            display: flex;
-            align-items: center;
-            gap: 20px;
-            font-size: 18px;
-            font-weight: 700;
-            transition: all 0.3s;
-            text-align: left;
-        }
-
-        .soon-item:hover {
-            background: rgba(0, 255, 255, 0.1);
-            border-color: var(--secondary);
-            transform: translateX(10px);
-        }
-
-        .soon-icon {
-            color: var(--secondary);
-            font-size: 24px;
-        }
-
-        /* Social Links */
-        .socials {
-            display: flex;
-            justify-content: center;
-            gap: 30px;
-            margin-top: 40px;
-            padding-bottom: 60px;
-        }
-
-        .social-btn {
+        .brand {
             display: flex;
             align-items: center;
             gap: 12px;
-            padding: 15px 30px;
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            font-size: 22px;
+            letter-spacing: 1px;
+        }
+
+        .brand-mark {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-magenta));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            color: #05070f;
+            font-size: 18px;
+            box-shadow: 0 0 20px rgba(0,229,255,0.4);
+        }
+
+        .brand-name { color: #fff; }
+        .brand-name span { color: var(--accent-cyan); }
+
+        nav { display: flex; align-items: center; gap: 26px; }
+
+        nav a {
+            color: var(--text-dim);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            transition: color 0.25s;
+            position: relative;
+        }
+        nav a::after {
+            content: '';
+            position: absolute;
+            left: 0; bottom: -6px;
+            width: 0; height: 2px;
+            background: var(--accent-cyan);
+            transition: width 0.3s;
+        }
+        nav a:hover { color: #fff; }
+        nav a:hover::after { width: 100%; }
+
+        .lang-switch {
+            display: flex;
+            background: rgba(255,255,255,0.04);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        .lang-btn {
+            background: none;
+            border: none;
+            color: var(--text-dim);
+            padding: 8px 16px;
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            font-size: 13px;
+            cursor: pointer;
+            transition: all 0.25s;
+        }
+        .lang-btn.active { background: var(--accent-cyan); color: #05070f; }
+        .lang-btn:hover:not(.active) { color: #fff; background: rgba(255,255,255,0.06); }
+
+        /* ---------- Hero ---------- */
+        .hero {
+            min-height: 92vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 60px 5%;
+            position: relative;
+        }
+
+        .hero-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 20px;
+            border-radius: 100px;
+            background: rgba(198, 255, 0, 0.08);
+            border: 1px solid rgba(198, 255, 0, 0.3);
+            color: var(--accent-lime);
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 28px;
+        }
+        .hero-tag .dot {
+            width: 8px; height: 8px;
+            border-radius: 50%;
+            background: var(--accent-lime);
+            box-shadow: 0 0 10px var(--accent-lime);
+            animation: blink 1.6s infinite;
+        }
+        @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+        h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(42px, 8vw, 96px);
+            font-weight: 700;
+            line-height: 1.02;
+            letter-spacing: -2px;
+            text-transform: uppercase;
+            margin-bottom: 24px;
+        }
+        h1 .grad {
+            background: linear-gradient(120deg, var(--accent-cyan) 0%, var(--accent-magenta) 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-desc {
+            max-width: 680px;
+            font-size: 18px;
+            color: var(--text-dim);
+            margin-bottom: 40px;
+        }
+        .hero-desc strong { color: var(--accent-cyan); font-weight: 800; }
+
+        .update-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 24px;
             border-radius: 12px;
+            background: rgba(255, 45, 138, 0.07);
+            border: 1px solid rgba(255, 45, 138, 0.3);
+            margin-bottom: 44px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+        .update-badge .label { color: var(--text-dim); text-transform: uppercase; letter-spacing: 1px; font-size: 12px; }
+        .update-badge .date { color: var(--accent-magenta); font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 16px; }
+
+        .cta-row { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; }
+
+        .btn {
+            padding: 16px 38px;
+            border-radius: 12px;
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            font-size: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+        }
+        .btn-primary {
+            background: linear-gradient(120deg, var(--accent-cyan), #0090ff);
+            color: #05070f;
+            box-shadow: 0 8px 30px rgba(0,229,255,0.35);
+        }
+        .btn-primary:hover { transform: translateY(-4px); box-shadow: 0 14px 40px rgba(0,229,255,0.55); }
+        .btn-ghost {
+            background: transparent;
+            color: var(--text);
+            border: 1px solid var(--border);
+        }
+        .btn-ghost:hover { border-color: var(--accent-cyan); color: var(--accent-cyan); }
+
+        /* ---------- Section shared ---------- */
+        section { padding: 100px 5%; max-width: 1280px; margin: 0 auto; }
+
+        .sec-head { margin-bottom: 60px; text-align: center; }
+        .sec-kicker {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--accent-cyan);
+            margin-bottom: 14px;
+        }
+        .sec-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(32px, 5vw, 52px);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: -1px;
+        }
+        .sec-title .grad {
+            background: linear-gradient(120deg, var(--accent-magenta), var(--accent-cyan));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* ---------- Features ---------- */
+        .feat-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .feat {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 32px;
+            transition: all 0.35s cubic-bezier(0.4,0,0.2,1);
+            position: relative;
+            overflow: hidden;
+        }
+        .feat::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at var(--mx,50%) var(--my,50%), rgba(0,229,255,0.08), transparent 60%);
+            opacity: 0;
+            transition: opacity 0.4s;
+            pointer-events: none;
+        }
+        .feat:hover { background: var(--bg-card-hover); border-color: var(--border-accent); transform: translateY(-6px); }
+        .feat:hover::after { opacity: 1; }
+
+        .feat-icon {
+            width: 54px; height: 54px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+            margin-bottom: 22px;
+            background: rgba(0,229,255,0.08);
+            border: 1px solid rgba(0,229,255,0.15);
+        }
+
+        .feat h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 19px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            letter-spacing: 0.3px;
+        }
+        .feat p { color: var(--text-dim); font-size: 14.5px; }
+
+        .feat.hot {
+            border-color: rgba(255, 45, 138, 0.35);
+            background: linear-gradient(160deg, rgba(255,45,138,0.06), var(--bg-card) 60%);
+        }
+        .feat.hot .feat-icon {
+            background: rgba(255,45,138,0.1);
+            border-color: rgba(255,45,138,0.25);
+            animation: bob 3s ease-in-out infinite;
+        }
+        @keyframes bob { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-7px)} }
+        .feat.hot .tag-new {
+            position: absolute;
+            top: 18px; right: 18px;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            padding: 4px 10px;
+            border-radius: 6px;
+            background: var(--accent-magenta);
+            color: #fff;
+            text-transform: uppercase;
+        }
+
+        /* ---------- Coming soon ---------- */
+        #coming { max-width: 900px; }
+
+        .soon-list { display: flex; flex-direction: column; gap: 14px; }
+
+        .soon {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            padding: 22px 28px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            transition: all 0.3s;
+        }
+        .soon:hover {
+            border-color: rgba(198,255,0,0.35);
+            background: rgba(198,255,0,0.03);
+            transform: translateX(8px);
+        }
+        .soon-num {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            font-size: 14px;
+            color: var(--accent-lime);
+            min-width: 34px;
+        }
+        .soon-ico { font-size: 24px; }
+        .soon-text { font-weight: 600; font-size: 16px; }
+        .soon-text small { display: block; color: var(--text-dim); font-weight: 400; font-size: 13px; margin-top: 3px; }
+
+        /* ---------- Socials ---------- */
+        .social-wrap { display: flex; justify-content: center; gap: 18px; flex-wrap: wrap; }
+
+        .social {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 16px 30px;
+            border-radius: 14px;
             text-decoration: none;
             color: #fff;
             font-weight: 700;
-            font-size: 16px;
+            font-size: 15px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
             transition: all 0.3s;
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid rgba(255, 255, 255, 0.1);
         }
+        .social svg { width: 22px; height: 22px; fill: currentColor; }
+        .social .handle { color: var(--text-dim); font-weight: 600; font-size: 13px; }
+        .social.tg:hover { border-color: #29b6f6; box-shadow: 0 0 30px rgba(41,182,246,0.25); transform: translateY(-4px); }
+        .social.tt:hover { border-color: #ff2d8a; box-shadow: 0 0 30px rgba(255,45,138,0.25); transform: translateY(-4px); }
 
-        .social-btn.telegram:hover {
-            background: rgba(0, 136, 204, 0.2);
-            border-color: #0088cc;
-            box-shadow: 0 0 20px rgba(0, 136, 204, 0.3);
-            transform: translateY(-5px);
-        }
-
-        .social-btn.tiktok:hover {
-            background: rgba(255, 0, 80, 0.2);
-            border-color: #ff0050;
-            box-shadow: 0 0 20px rgba(255, 0, 80, 0.3);
-            transform: translateY(-5px);
-        }
-
-        .social-btn svg {
-            width: 24px;
-            height: 24px;
-            fill: currentColor;
-        }
-
-        /* Footer */
+        /* ---------- Footer ---------- */
         footer {
             text-align: center;
-            padding: 40px;
-            border-top: 1px solid rgba(255, 255, 255, 0.05);
-            color: #666;
-            font-size: 14px;
+            padding: 40px 5%;
+            border-top: 1px solid var(--border);
+            color: var(--text-dim);
+            font-size: 13px;
         }
+        footer strong { color: var(--accent-cyan); }
 
-        /* Mobil moslashuvchanlik */
-        @media (max-width: 768px) {
-            header {
-                flex-direction: column;
-                gap: 15px;
-                padding: 15px;
-            }
-            nav {
-                flex-wrap: wrap;
-                justify-content: center;
-            }
-            h1 {
-                font-size: 48px;
-            }
-            .subtitle {
-                font-size: 16px;
-            }
-            .socials {
-                flex-direction: column;
-                align-items: center;
-            }
-            .section-title, .coming-soon h2 {
-                font-size: 32px;
-            }
+        /* ---------- Responsive ---------- */
+        @media (max-width: 820px) {
+            header { flex-direction: column; gap: 14px; }
+            nav { flex-wrap: wrap; justify-content: center; gap: 16px; }
+            nav a { font-size: 12px; }
+            .hero-desc { font-size: 16px; }
+            .btn { padding: 14px 26px; font-size: 13px; }
+            section { padding: 70px 5%; }
         }
     </style>
 </head>
 <body>
 
-    <div class="bg-glow"></div>
+    <div class="bg-grid"></div>
+    <div class="bg-orb orb-1"></div>
+    <div class="bg-orb orb-2"></div>
+    <div class="bg-orb orb-3"></div>
 
-    <!-- Header -->
+    <!-- HEADER -->
     <header>
-        <div class="logo">Puceline<span>-Interactive</span></div>
+        <div class="brand">
+            <div class="brand-mark">P</div>
+            <div class="brand-name">Puceline<span>-Interactive</span></div>
+        </div>
         <nav>
             <a href="#features" data-ru="Обновления" data-en="Updates">Обновления</a>
             <a href="#coming" data-ru="Скоро" data-en="Coming Soon">Скоро</a>
             <a href="#socials" data-ru="Контакты" data-en="Contacts">Контакты</a>
-            
-            <!-- Til almashtirish -->
             <div class="lang-switch">
                 <button class="lang-btn active" onclick="setLang('ru')">RU</button>
                 <button class="lang-btn" onclick="setLang('en')">ENG</button>
@@ -451,174 +446,200 @@
         </nav>
     </header>
 
-    <!-- Hero -->
+    <!-- HERO -->
     <section class="hero">
-        <div class="badge" data-ru="Новое обновление" data-en="New Update">Новое обновление</div>
-        <h1 data-ru="FPV ДРОН <br><span class='highlight'>ДОБАВЛЕН</span>" data-en="FPV DRONE <br><span class='highlight'>ADDED</span>">
-            FPV ДРОН <br><span class="highlight">ДОБАВЛЕН</span>
+        <div class="hero-tag">
+            <span class="dot"></span>
+            <span data-ru="Официальный сайт" data-en="Official Website">Официальный сайт</span>
+        </div>
+        <h1>
+            <span data-ru="PUCELINE" data-en="PUCELINE">PUCELINE</span><br>
+            <span class="grad" data-ru="INTERACTIVE" data-en="INTERACTIVE">INTERACTIVE</span>
         </h1>
-        <p class="subtitle" data-ru="Погрузитесь в мир скоростных полетов. Мы добавили полноценное управление FPV-дроном, новую физику полета и детализированные локации." data-en="Immerse yourself in high-speed flights. We have added full FPV drone control, new flight physics, and detailed locations.">
-            Погрузитесь в мир скоростных полетов. Мы добавили полноценное управление FPV-дроном, новую физику полета и детализированные локации.
+        <p class="hero-desc"
+           data-ru="Мы создаём игры нового поколения. Полноценный FPV-дрон, новая физика, детализированные локации и захватывающий геймплей — всё в одном проекте."
+           data-en="We create next-gen games. Full FPV drone control, new physics, detailed locations, and thrilling gameplay — all in one project.">
+            Мы создаём игры нового поколения. Полноценный FPV-дрон, новая физика, детализированные локации и захватывающий геймплей — всё в одном проекте.
         </p>
-        <div class="date-info" data-ru="ПОСЛЕДНЕЕ ОБНОВЛЕНИЕ: <span>27.11.2026</span>" data-en="LAST UPDATE: <span>27.11.2026</span>">
-            ПОСЛЕДНЕЕ ОБНОВЛЕНИЕ: <span>27.11.2026</span>
+
+        <div class="update-badge">
+            <span class="label" data-ru="Последнее обновление" data-en="Last Update">Последнее обновление</span>
+            <span class="date">01.12.2026</span>
         </div>
-        <a href="#features" class="btn" data-ru="Смотреть обновления" data-en="View Updates">Смотреть обновления</a>
+
+        <div class="cta-row">
+            <a href="#features" class="btn btn-primary" data-ru="Смотреть обновления" data-en="View Updates">Смотреть обновления</a>
+            <a href="#socials" class="btn btn-ghost" data-ru="Наши соцсети" data-en="Our Socials">Наши соцсети</a>
+        </div>
     </section>
 
-    <!-- Features -->
-    <section class="features" id="features">
-        <h2 class="section-title" data-ru="Что <span>нового?</span>" data-en="What's <span>new?</span>">Что <span>нового?</span></h2>
-        <div class="grid">
-            
-            <!-- FPV Drone Card -->
-            <div class="card special">
-                <div class="card-icon">🛸</div>
+    <!-- FEATURES -->
+    <section id="features">
+        <div class="sec-head">
+            <div class="sec-kicker" data-ru="Что нового" data-en="What's new">Что нового</div>
+            <h2 class="sec-title" data-ru="Обновления <span class='grad'>игры</span>" data-en="Game <span class='grad'>Updates</span>">Обновления <span class="grad">игры</span></h2>
+        </div>
+        <div class="feat-grid">
+
+            <div class="feat hot">
+                <div class="tag-new" data-ru="Новое" data-en="New">Новое</div>
+                <div class="feat-icon">🛸</div>
                 <h3 data-ru="FPV Дрон" data-en="FPV Drone">FPV Дрон</h3>
-                <p data-ru="Полноценное управление от первого лица. Почувствуйте скорость и адреналин настоящих гонок на дронах." data-en="Full first-person control. Feel the speed and adrenaline of real drone racing.">
-                    Полноценное управление от первого лица. Почувствуйте скорость и адреналин настоящих гонок на дронах.
+                <p data-ru="Полноценное управление от первого лица. Скорость, адреналин и полное погружение в гонки на дронах."
+                   data-en="Full first-person control. Speed, adrenaline, and total immersion in drone racing.">
+                    Полноценное управление от первого лица. Скорость, адреналин и полное погружение в гонки на дронах.
                 </p>
             </div>
 
-            <div class="card">
-                <div class="card-icon">🏙️</div>
+            <div class="feat hot">
+                <div class="tag-new" data-ru="Новое" data-en="New">Новое</div>
+                <div class="feat-icon">🔊</div>
+                <h3 data-ru="Звук Дрона" data-en="Drone Sound">Звук Дрона</h3>
+                <p data-ru="Реалистичный гул двигателей, который меняется в зависимости от скорости и манёвров."
+                   data-en="Realistic engine hum that changes based on speed and maneuvers.">
+                    Реалистичный гул двигателей, который меняется в зависимости от скорости и манёвров.
+                </p>
+            </div>
+
+            <div class="feat">
+                <div class="feat-icon">🏙️</div>
                 <h3 data-ru="Новый Город" data-en="New City">Новый Город</h3>
-                <p data-ru="Исследуйте огромные локации с детализированной графикой и новыми местами для сражений." data-en="Explore huge locations with detailed graphics and new combat zones.">
-                    Исследуйте огромные локации с детализированной графикой и новыми местами для сражений.
+                <p data-ru="Огромные детализированные локации с новыми зонами для сражений и полётов."
+                   data-en="Huge detailed locations with new zones for combat and flying.">
+                    Огромные детализированные локации с новыми зонами для сражений и полётов.
                 </p>
             </div>
 
-            <div class="card">
-                <div class="card-icon">🎯</div>
+            <div class="feat">
+                <div class="feat-icon">🎯</div>
                 <h3 data-ru="Новая Физика" data-en="New Physics">Новая Физика</h3>
-                <p data-ru="Почувствуйте реалистичную баллистику и улучшенное взаимодействие с окружением." data-en="Experience realistic ballistics and improved environmental interaction.">
-                    Почувствуйте реалистичную баллистику и улучшенное взаимодействие с окружением.
+                <p data-ru="Реалистичная баллистика и улучшенное взаимодействие с окружением."
+                   data-en="Realistic ballistics and improved environmental interaction.">
+                    Реалистичная баллистика и улучшенное взаимодействие с окружением.
                 </p>
             </div>
 
-            <div class="card">
-                <div class="card-icon">🧩</div>
+            <div class="feat">
+                <div class="feat-icon">🧩</div>
                 <h3 data-ru="Улучшенная Графика" data-en="Improved Graphics">Улучшенная Графика</h3>
-                <p data-ru="Технологии нового поколения позволяют добиться фотореалистичного освещения и теней." data-en="Next-gen technologies allow for photorealistic lighting and shadows.">
-                    Технологии нового поколения позволяют добиться фотореалистичного освещения и теней.
+                <p data-ru="Фотореалистичное освещение, тени нового поколения и высокодетализированные текстуры."
+                   data-en="Photorealistic lighting, next-gen shadows, and high-detail textures.">
+                    Фотореалистичное освещение, тени нового поколения и высокодетализированные текстуры.
                 </p>
             </div>
 
-            <div class="card">
-                <div class="card-icon">🔫</div>
-                <h3 data-ru="Новое Оружие и Звук" data-en="New Weapons & Sound">Новое Оружие и Звук</h3>
-                <p data-ru="Арсенал пополнился новыми видами оружия. Полностью переработан звук выстрелов." data-en="The arsenal has been expanded with new weapons. Gunshot sounds have been completely reworked.">
-                    Арсенал пополнился новыми видами оружия. Полностью переработан звук выстрелов.
+            <div class="feat">
+                <div class="feat-icon">🔥</div>
+                <h3 data-ru="Огонь и Эффекты" data-en="Fire & Effects">Огонь и Эффекты</h3>
+                <p data-ru="Реалистичная система распространения огня и обновлённые частицы."
+                   data-en="Realistic fire spread system and updated particle effects.">
+                    Реалистичная система распространения огня и обновлённые частицы.
                 </p>
             </div>
 
-            <div class="card">
-                <div class="card-icon">🔥</div>
-                <h3 data-ru="Огонь" data-en="Fire">Огонь</h3>
-                <p data-ru="Реалистичная система распространения огня и новые эффекты частиц." data-en="Realistic fire spread system and new particle effects.">
-                    Реалистичная система распространения огня и новые эффекты частиц.
-                </p>
-            </div>
         </div>
     </section>
 
-    <!-- Coming Soon -->
-    <section class="coming-soon" id="coming">
-        <h2 data-ru="Скоро в <span>игре</span>" data-en="Coming <span>Soon</span>">Скоро в <span>игре</span></h2>
+    <!-- COMING SOON -->
+    <section id="coming">
+        <div class="sec-head">
+            <div class="sec-kicker" data-ru="В разработке" data-en="In Development">В разработке</div>
+            <h2 class="sec-title" data-ru="Скоро <span class='grad'>в игре</span>" data-en="Coming <span class='grad'>Soon</span>">Скоро <span class="grad">в игре</span></h2>
+        </div>
         <div class="soon-list">
-            <div class="soon-item">
-                <span class="soon-icon">🛒</span>
-                <span data-ru="+ Магазин (SHOP) 🏪 — Покупка скинов, дронов и оружия" data-en="+ Store (Shop) 🏪 — Buy skins, drones, and weapons">+ Магазин (Докон) 🏪 — Покупка скинов, дронов и оружия</span>
+            <div class="soon">
+                <span class="soon-num">01</span>
+                <span class="soon-ico">🛒</span>
+                <div class="soon-text">
+                    <span data-ru="Магазин" data-en="Store">Магазин</span>
+                    <small data-ru="Покупка скинов, дронов и оружия" data-en="Buy skins, drones, and weapons">Покупка скинов, дронов и оружия</small>
+                </div>
             </div>
-            <div class="soon-item">
-                <span class="soon-icon">🎯</span>
-                <span data-ru="+ ПВО 🚀 (Системы противовоздушной обороны)" data-en="+ Air Defense 🚀 (Anti-air systems)">+ ПВО 🚀 (Системы противовоздушной обороны)</span>
+            <div class="soon">
+                <span class="soon-num">02</span>
+                <span class="soon-ico">🚀</span>
+                <div class="soon-text">
+                    <span data-ru="ПВО" data-en="Air Defense">ПВО</span>
+                    <small data-ru="Системы противовоздушной обороны" data-en="Anti-air defense systems">Системы противовоздушной обороны</small>
+                </div>
             </div>
-            <div class="soon-item">
-                <span class="soon-icon">🚨</span>
-                <span data-ru="+ Звук Сирены 🚨 (Тревога и оповещение)" data-en="+ Siren Sound 🚨 (Alarm and notification)">+ Звук Сирены 🚨 (Тревога и оповещение)</span>
-            </div>
-            <div class="soon-item">
-                <span class="soon-icon">🔊</span>
-                <span data-ru="+ Звук Дрона! 🛸 (Реалистичный гул двигателей)" data-en="+ Drone Sound! 🛸 (Realistic engine hum)">+ Звук Дрона! 🛸 (Реалистичный гул двигателей)</span>
+            <div class="soon">
+                <span class="soon-num">03</span>
+                <span class="soon-ico">🚨</span>
+                <div class="soon-text">
+                    <span data-ru="Звук Сирены" data-en="Siren Sound">Звук Сирены</span>
+                    <small data-ru="Тревога и система оповещения" data-en="Alarm and notification system">Тревога и система оповещения</small>
+                </div>
             </div>
         </div>
     </section>
 
-    <!-- Social Links -->
-    <section class="socials" id="socials">
-        <!-- Telegram -->
-        <a href="https://t.me/puceline_interactive" target="_blank" class="social-btn telegram">
-            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
-            </svg>
-            <span>@puceline_interactive</span>
-        </a>
-
-        <!-- TikTok -->
-        <a href="https://tiktok.com/@pepper_developer" target="_blank" class="social-btn tiktok">
-            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                <path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/>
-            </svg>
-            <span>@pepper_developer</span>
-        </a>
+    <!-- SOCIALS -->
+    <section id="socials">
+        <div class="sec-head">
+            <div class="sec-kicker" data-ru="Мы в сети" data-en="Find Us">Мы в сети</div>
+            <h2 class="sec-title" data-ru="Наши <span class='grad'>соцсети</span>" data-en="Our <span class='grad'>Socials</span>">Наши <span class="grad">соцсети</span></h2>
+        </div>
+        <div class="social-wrap">
+            <a href="https://t.me/puceline_interactive" target="_blank" class="social tg">
+                <svg viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+                <div>
+                    <div>Telegram</div>
+                    <div class="handle">@puceline_interactive</div>
+                </div>
+            </a>
+            <a href="https://tiktok.com/@pepper_developer" target="_blank" class="social tt">
+                <svg viewBox="0 0 24 24"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>
+                <div>
+                    <div>TikTok</div>
+                    <div class="handle">@pepper_developer</div>
+                </div>
+            </a>
+        </div>
     </section>
 
-    <!-- Footer -->
+    <!-- FOOTER -->
     <footer>
-        <p>&copy; 2026 Puceline-Interactive. <span data-ru="Все права защищены." data-en="All rights reserved.">Все права защищены.</span></p>
+        &copy; 2026 <strong>Puceline-Interactive</strong>. <span data-ru="Все права защищены." data-en="All rights reserved.">Все права защищены.</span>
     </footer>
 
-    <!-- JavaScript: Til almashtirish mantiqi -->
     <script>
-        const translations = {
-            ru: {
-                title: "Puceline-Interactive | FPV Drone Update",
-            },
-            en: {
-                title: "Puceline-Interactive | FPV Drone Update",
-            }
-        };
-
         function setLang(lang) {
-            // Tugmalarning aktiv holatini o'zgartirish
             document.querySelectorAll('.lang-btn').forEach(btn => {
-                btn.classList.remove('active');
-                if(btn.innerText.toLowerCase() === lang) {
-                    btn.classList.add('active');
-                }
+                btn.classList.toggle('active', btn.innerText.toLowerCase() === lang);
             });
-
-            // Barcha data-ru va data-en elementlarini almashtirish
             document.querySelectorAll('[data-' + lang + ']').forEach(el => {
-                const text = el.getAttribute('data-' + lang);
-                if (text.includes('<') || text.includes('&')) {
-                    el.innerHTML = text;
-                } else {
-                    el.innerText = text;
-                }
+                const t = el.getAttribute('data-' + lang);
+                if (t.includes('<')) el.innerHTML = t;
+                else el.innerText = t;
             });
-
-            // HTML lang atributini yangilash
             document.documentElement.lang = lang;
         }
 
-        // Scroll animatsiyasi
-        const observerOptions = { threshold: 0.1 };
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.style.opacity = '1';
-                    entry.target.style.transform = 'translateY(0)';
+        // Scroll reveal
+        const io = new IntersectionObserver((entries) => {
+            entries.forEach(e => {
+                if (e.isIntersecting) {
+                    e.target.style.opacity = '1';
+                    e.target.style.transform = 'translateY(0)';
                 }
             });
-        }, observerOptions);
+        }, { threshold: 0.12 });
 
-        document.querySelectorAll('.card, .soon-item').forEach(el => {
+        document.querySelectorAll('.feat, .soon, .social').forEach(el => {
             el.style.opacity = '0';
-            el.style.transform = 'translateY(30px)';
-            el.style.transition = 'opacity 0.6s ease-out, transform 0.6s ease-out';
-            observer.observe(el);
+            el.style.transform = 'translateY(28px)';
+            el.style.transition = 'opacity .6s ease-out, transform .6s ease-out';
+            io.observe(el);
+        });
+
+        // Mouse glow on feature cards
+        document.querySelectorAll('.feat').forEach(card => {
+            card.addEventListener('mousemove', e => {
+                const r = card.getBoundingClientRect();
+                card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+                card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+            });
         });
     </script>
 </body>
