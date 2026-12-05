@@ -13,6 +13,7 @@
             --accent-cyan: #00e5ff;
             --accent-lime: #c6ff00;
             --accent-magenta: #ff2d8a;
+            --accent-orange: #ff9f1c;
             --text: #e8eaf0;
             --text-dim: #8890a6;
             --border: rgba(255,255,255,0.07);
@@ -56,6 +57,7 @@
         .orb-1 { width: 500px; height: 500px; background: #00e5ff; top: -150px; left: -100px; animation: drift 18s ease-in-out infinite alternate; }
         .orb-2 { width: 400px; height: 400px; background: #ff2d8a; bottom: -100px; right: -100px; animation: drift 22s ease-in-out infinite alternate-reverse; }
         .orb-3 { width: 300px; height: 300px; background: #c6ff00; top: 40%; left: 60%; opacity: 0.15; animation: drift 26s ease-in-out infinite alternate; }
+        .orb-4 { width: 350px; height: 350px; background: #ff9f1c; top: 70%; left: 10%; opacity: 0.12; animation: drift 30s ease-in-out infinite alternate; }
 
         @keyframes drift {
             from { transform: translate(0,0) scale(1); }
@@ -348,6 +350,33 @@
             text-transform: uppercase;
         }
 
+        /* --- Special House Card --- */
+        .feat.house {
+            border-color: rgba(255, 159, 28, 0.35);
+            background: linear-gradient(160deg, rgba(255,159,28,0.08), var(--bg-card) 65%);
+        }
+        .feat.house .feat-icon {
+            background: rgba(255,159,28,0.1);
+            border-color: rgba(255,159,28,0.3);
+            animation: bob 3.5s ease-in-out infinite;
+        }
+        .feat.house .tag-new {
+            position: absolute;
+            top: 18px; right: 18px;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            padding: 4px 10px;
+            border-radius: 6px;
+            background: var(--accent-orange);
+            color: #05070f;
+            text-transform: uppercase;
+        }
+        .feat.house::after {
+            background: radial-gradient(circle at var(--mx,50%) var(--my,50%), rgba(255,159,28,0.1), transparent 60%);
+        }
+        .feat.house:hover { border-color: rgba(255,159,28,0.6); }
+
         /* ---------- Coming soon ---------- */
         #coming { max-width: 900px; }
 
@@ -428,6 +457,7 @@
     <div class="bg-orb orb-1"></div>
     <div class="bg-orb orb-2"></div>
     <div class="bg-orb orb-3"></div>
+    <div class="bg-orb orb-4"></div>
 
     <!-- HEADER -->
     <header>
@@ -457,14 +487,14 @@
             <span class="grad" data-ru="INTERACTIVE" data-en="INTERACTIVE">INTERACTIVE</span>
         </h1>
         <p class="hero-desc"
-           data-ru="Мы создаём игры нового поколения. Полноценный FPV-дрон, новая физика, детализированные локации и захватывающий геймплей — всё в одном проекте."
-           data-en="We create next-gen games. Full FPV drone control, new physics, detailed locations, and thrilling gameplay — all in one project.">
-            Мы создаём игры нового поколения. Полноценный FPV-дрон, новая физика, детализированные локации и захватывающий геймплей — всё в одном проекте.
+           data-ru="Мы создаём игры нового поколения. FPV-дроны, новая физика, детализированные локации, собственный дом и захватывающий геймплей — всё в одном проекте."
+           data-en="We create next-gen games. FPV drones, new physics, detailed locations, your own house, and thrilling gameplay — all in one project.">
+            Мы создаём игры нового поколения. FPV-дроны, новая физика, детализированные локации, собственный дом и захватывающий геймплей — всё в одном проекте.
         </p>
 
         <div class="update-badge">
             <span class="label" data-ru="Последнее обновление" data-en="Last Update">Последнее обновление</span>
-            <span class="date">01.12.2026</span>
+            <span class="date">05.12.2026</span>
         </div>
 
         <div class="cta-row">
@@ -480,6 +510,17 @@
             <h2 class="sec-title" data-ru="Обновления <span class='grad'>игры</span>" data-en="Game <span class='grad'>Updates</span>">Обновления <span class="grad">игры</span></h2>
         </div>
         <div class="feat-grid">
+
+            <!-- NEW HOUSE CARD -->
+            <div class="feat house">
+                <div class="tag-new" data-ru="Новое" data-en="New">Новое</div>
+                <div class="feat-icon">🏠</div>
+                <h3 data-ru="Новый Дом" data-en="New House">Новый Дом</h3>
+                <p data-ru="Собственный дом игрока с полным интерьером. Заходите внутрь, отдыхайте, храните снаряжение и кастомизируйте пространство под себя."
+                   data-en="Your own player house with a full interior. Walk inside, relax, store your gear, and customize the space to your liking.">
+                    Собственный дом игрока с полным интерьером. Заходите внутрь, отдыхайте, храните снаряжение и кастомизируйте пространство под себя.
+                </p>
+            </div>
 
             <div class="feat hot">
                 <div class="tag-new" data-ru="Новое" data-en="New">Новое</div>
